@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Li Yunman — Data & Sustainability</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F5F0;
+  --text: #1A1A1A;
+  --muted: #6B6560;
+  --accent: #2D5A3D;
+  --accent-light: #E8F0EB;
+  --card-bg: #FFFFFF;
+  --border: #E0DDD8;
+  --tag-bg: #EDEBE6;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'Sora', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--accent); color: #fff; }
+
+/* ---- NAV ---- */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(247, 245, 240, 0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 48px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px;
+}
+nav .logo { font-family: var(--serif); font-size: 18px; letter-spacing: -0.02em; }
+nav .links { display: flex; gap: 28px; }
+nav .links a {
+  text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 500;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  transition: color 0.25s;
+}
+nav .links a:hover { color: var(--accent); }
+
+/* ---- HERO ---- */
+.hero {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  padding: 120px 48px 80px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -120px; right: -100px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(45,90,61,0.08) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.hero-inner { max-width: 720px; position: relative; }
+.hero-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 20px;
+  display: flex; align-items: center; gap: 8px;
+}
+.hero-label::before {
+  content: ''; width: 24px; height: 1.5px; background: var(--accent);
+}
+.hero h1 {
+  font-family: var(--serif); font-size: clamp(42px, 6vw, 64px);
+  line-height: 1.1; letter-spacing: -0.025em; margin-bottom: 24px;
+}
+.hero h1 .line2 { color: var(--accent); }
+.hero p {
+  font-size: 16px; color: var(--muted); max-width: 520px;
+  line-height: 1.8; margin-bottom: 36px;
+}
+.hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 28px; border-radius: 6px; font-size: 13px; font-weight: 500;
+  text-decoration: none; letter-spacing: 0.03em;
+  transition: all 0.3s ease;
+}
+.btn-primary {
+  background: var(--accent); color: #fff; border: 1.5px solid var(--accent);
+}
+.btn-primary:hover { background: #1e4a2e; }
+.btn-outline {
+  background: transparent; color: var(--text); border: 1.5px solid var(--border);
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ---- SECTIONS ---- */
+section { padding: 80px 48px; max-width: 1080px; margin: 0 auto; }
+
+.section-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.section-label::before {
+  content: ''; width: 24px; height: 1.5px; background: var(--accent);
+}
+.section-title {
+  font-family: var(--serif); font-size: 32px; letter-spacing: -0.02em; margin-bottom: 48px;
+}
+
+/* ---- EXPERIENCE ---- */
+.exp-grid { display: flex; flex-direction: column; gap: 32px; }
+.exp-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 32px 36px;
+  transition: box-shadow 0.35s ease, transform 0.35s ease;
+  position: relative;
+}
+.exp-card:hover {
+  box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+  transform: translateY(-2px);
+}
+.exp-card::after {
+  content: '';
+  position: absolute; left: 0; top: 24px; bottom: 24px;
+  width: 3px; border-radius: 2px; background: var(--accent);
+  opacity: 0; transition: opacity 0.3s;
+}
+.exp-card:hover::after { opacity: 1; }
+.exp-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 6px; flex-wrap: wrap; }
+.exp-role { font-weight: 600; font-size: 16px; }
+.exp-company { color: var(--accent); font-weight: 500; font-size: 14px; }
+.exp-date { font-size: 12px; color: var(--muted); white-space: nowrap; margin-top: 2px; }
+.exp-details { margin-top: 14px; }
+.exp-details li {
+  list-style: none; position: relative; padding-left: 16px;
+  color: var(--muted); font-size: 14px; margin-bottom: 8px; line-height: 1.7;
+}
+.exp-details li::before {
+  content: ''; position: absolute; left: 0; top: 10px;
+  width: 5px; height: 5px; border-radius: 50%; background: var(--accent); opacity: 0.5;
+}
+
+/* ---- SKILLS ---- */
+.skills-wrap { display: flex; flex-wrap: wrap; gap: 10px; }
+.skill-tag {
+  background: var(--tag-bg); border: 1px solid var(--border);
+  padding: 8px 18px; border-radius: 100px; font-size: 13px; font-weight: 400;
+  color: var(--text); transition: all 0.25s;
+}
+.skill-tag:hover { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
+
+/* ---- EDUCATION ---- */
+.edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+.edu-card {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: 10px; padding: 28px 32px;
+  transition: box-shadow 0.35s ease;
+}
+.edu-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.06); }
+.edu-school { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+.edu-degree { color: var(--muted); font-size: 14px; margin-bottom: 4px; }
+.edu-gpa { font-size: 13px; color: var(--accent); font-weight: 500; }
+
+/* ---- CASE STUDIES ---- */
+.cases-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.case-card {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: 10px; overflow: hidden;
+  transition: box-shadow 0.35s ease, transform 0.35s ease;
+}
+.case-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.06); transform: translateY(-2px); }
+.case-thumb {
+  height: 180px; display: flex; align-items: center; justify-content: center;
+  font-size: 13px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase;
+  position: relative; overflow: hidden;
+}
+.case-thumb-1 { background: linear-gradient(135deg, #2D5A3D 0%, #4A8C6A 100%); color: rgba(255,255,255,0.7); }
+.case-thumb-2 { background: linear-gradient(135deg, #3B4C5A 0%, #6B8FA3 100%); color: rgba(255,255,255,0.7); }
+.case-thumb-3 { background: linear-gradient(135deg, #5A4A3B 0%, #A38B6B 100%); color: rgba(255,255,255,0.7); }
+.case-body { padding: 24px 28px; }
+.case-tag {
+  display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+}
+.case-title { font-weight: 600; font-size: 16px; margin-bottom: 8px; }
+.case-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+.case-soon {
+  display: inline-block; margin-top: 14px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); opacity: 0.6;
+}
+
+/* ---- CONTACT ---- */
+.contact-wrap {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: 10px; padding: 48px;
+  text-align: center;
+}
+.contact-wrap h3 {
+  font-family: var(--serif); font-size: 28px; margin-bottom: 12px; letter-spacing: -0.02em;
+}
+.contact-wrap p { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+.contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+.contact-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  text-decoration: none; color: var(--text); font-size: 14px; font-weight: 500;
+  padding: 10px 22px; border: 1px solid var(--border); border-radius: 6px;
+  transition: all 0.25s;
+}
+.contact-link:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ---- FOOTER ---- */
+footer {
+  text-align: center; padding: 32px 48px;
+  font-size: 12px; color: var(--muted); opacity: 0.6;
+}
+
+/* ---- ANIMATIONS ---- */
+.fade-in {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 680px) {
+  nav { padding: 0 20px; }
+  nav .links { gap: 16px; }
+  nav .links a { font-size: 11px; }
+  .hero { padding: 100px 24px 60px; }
+  section { padding: 60px 24px; }
+  .exp-card { padding: 24px; }
+  .contact-wrap { padding: 32px 24px; }
+  .exp-header { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Y. Li</div>
+  <div class="links">
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-label">Data Science · Sustainability</div>
+    <h1>
+      Hi, I'm Yunman Li<br>
+      <span class="line2">Bridging Data & Impact</span>
+    </h1>
+    <p>
+      MSc Data Science for Sustainability at NUS. I turn messy data into clear strategy —
+      from cloud product growth at Xiaomi to fire risk modeling with satellite imagery.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects ↓</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career</div>
+  <h2 class="section-title">Work Experience</h2>
+  <div class="exp-grid">
+
+    <div class="exp-card fade-in">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Product Strategy Intern — Cloud Service</div>
+          <div class="exp-company">Xiaomi, Beijing</div>
+        </div>
+        <div class="exp-date">Dec 2024 – May 2025</div>
+      </div>
+      <ul class="exp-details">
+        <li>Designed segmentation campaigns & A/B tests — 15% revenue lift, 40% churn recovery improvement.</li>
+        <li>Analyzed cloud storage usage with SQL & PySpark; built migration strategies that hit break-even 6 months early.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card fade-in">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Data Analysis Intern</div>
+          <div class="exp-company">Guosen Securities, Beijing</div>
+        </div>
+        <div class="exp-date">May – Sep 2024</div>
+      </div>
+      <ul class="exp-details">
+        <li>Built KPI dashboards for 30,000+ monthly users, optimizing branch resource allocation.</li>
+        <li>Segmented 4,000+ HNW clients for targeted outreach; contributed to 11% quarterly revenue growth.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card fade-in">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Equity Research Analyst Intern</div>
+          <div class="exp-company">Huachuang Securities, Shanghai</div>
+        </div>
+        <div class="exp-date">Feb – Jun 2023</div>
+      </div>
+      <ul class="exp-details">
+        <li>Produced sector reports on semiconductor equipment & consumer electronics with financial modeling.</li>
+        <li>Integrated fundamentals with market valuation frameworks; participated in roadshows & company visits.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card fade-in">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Research Assistant</div>
+          <div class="exp-company">Sustainability Standards Research Center, Beijing</div>
+        </div>
+        <div class="exp-date">Jul – Dec 2024</div>
+      </div>
+      <ul class="exp-details">
+        <li>Researched carbon pricing, climate risk & ESG reporting; synthesized industry practices for market intelligence.</li>
+        <li>Validated ESG and emissions data from corporate disclosures to assess climate risk exposure.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section id="projects">
+  <div class="section-label">Work</div>
+  <h2 class="section-title">Case Studies</h2>
+  <div class="cases-grid">
+
+    <div class="case-card fade-in">
+      <div class="case-thumb case-thumb-1">
+        <span>🔥 Geospatial</span>
+      </div>
+      <div class="case-body">
+        <div class="case-tag">Sustainability</div>
+        <div class="case-title">Indonesia Fire Probability Model</div>
+        <div class="case-desc">
+          Satellite & geospatial analysis with Google Earth Engine, integrating climate, peatland & land-use data to generate spatial risk maps.
+        </div>
+        <div class="case-soon">↳ Case study coming soon</div>
+      </div>
+    </div>
+
+    <div class="case-card fade-in">
+      <div class="case-thumb case-thumb-2">
+        <span>☁️ Product</span>
+      </div>
+      <div class="case-body">
+        <div class="case-tag">Product Strategy</div>
+        <div class="case-title">Xiaomi Cloud Growth Strategy</div>
+        <div class="case-desc">
+          Segmentation-based campaigns, A/B testing, and infrastructure optimization for Xiaomi's cloud storage product.
+        </div>
+        <div class="case-soon">↳ Case study coming soon</div>
+      </div>
+    </div>
+
+    <div class="case-card fade-in">
+      <div class="case-thumb case-thumb-3">
+        <span>📊 Analytics</span>
+      </div>
+      <div class="case-body">
+        <div class="case-tag">Data Analytics</div>
+        <div class="case-title">Securities KPI Dashboard</div>
+        <div class="case-desc">
+          Performance monitoring system processing 30K+ monthly users to drive resource allocation and client segmentation.
+        </div>
+        <div class="case-soon">↳ Case study coming soon</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Toolkit</div>
+  <h2 class="section-title">Skills & Tools</h2>
+  <div class="skills-wrap fade-in">
+    <span class="skill-tag">Python</span>
+    <span class="skill-tag">SQL</span>
+    <span class="skill-tag">PySpark</span>
+    <span class="skill-tag">R</span>
+    <span class="skill-tag">Pandas & NumPy</span>
+    <span class="skill-tag">Scikit-learn</span>
+    <span class="skill-tag">Tableau</span>
+    <span class="skill-tag">Power BI</span>
+    <span class="skill-tag">QGIS</span>
+    <span class="skill-tag">Google Earth Engine</span>
+    <span class="skill-tag">A/B Testing</span>
+    <span class="skill-tag">Dashboard Design</span>
+    <span class="skill-tag">ESG Analysis</span>
+    <span class="skill-tag">Financial Modeling</span>
+    <span class="skill-tag">Excel</span>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Education</div>
+  <h2 class="section-title">Academic Background</h2>
+  <div class="edu-grid fade-in">
+    <div class="edu-card">
+      <div class="edu-school">National University of Singapore</div>
+      <div class="edu-degree">MSc in Data Science for Sustainability</div>
+      <div class="edu-gpa">GPA 4.25 / 5.00 · Aug 2025 – Jan 2027</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-school">Central University of Finance and Economics</div>
+      <div class="edu-degree">BSc Statistics & BA Economics (Dual Degree)</div>
+      <div class="edu-gpa">GPA 4.55 / 5.00 · Sep 2019 – Jun 2025</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap fade-in">
+    <h3>Let's Connect</h3>
+    <p>Open to data science, sustainability, and product analytics opportunities.</p>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:e1597550@u.nus.edu">✉ e1597550@u.nus.edu</a>
+      <a class="contact-link" href="tel:+6584022457">☎ +65 8402 2457</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Li Yunman</footer>
+
+<script>
+// Intersection Observer for fade-in
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.15 });
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
